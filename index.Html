@@ -4,55 +4,83 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Happy Diwali 🎇</title>
-  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <style>
-    /* --- GENERAL STYLES --- */
     body {
       margin: 0;
       padding: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow-x: hidden;
-      background: linear-gradient(to bottom right, #fff3e0, #ffe082);
-      color: #4e342e;
+      color: #fff;
       position: relative;
+      /* Vibrant gradient + background image */
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%), 
+                  url('diwali-bg.jpg') no-repeat center center fixed;
+      background-size: cover;
     }
 
+    /* Overlay for sparkle effect */
+    .sparkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+      background-size: 10px 10px;
+      animation: sparkleMove 10s linear infinite;
+    }
+
+    @keyframes sparkleMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 100px 100px; }
+    }
+
+    /* --- CARD STYLES --- */
     .card {
       border: none;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(0, 0, 0, 0.6);
       border-radius: 20px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
       position: relative;
       z-index: 2;
+      backdrop-filter: blur(5px);
+      color: #fff;
+      overflow: hidden;
     }
 
-    .poster-img {
-      border-radius: 20px 20px 0 0;
-      max-height: 400px;
+    .card-video {
+      width: 100%;
+      height: 300px;
       object-fit: cover;
+      border-radius: 20px 20px 0 0;
+      display: block;
     }
 
     .wish-text {
-      font-size: 1.8rem;
+      font-size: 2rem;
       font-weight: bold;
-      color: #d84315;
+      color: #ffd700;
+      text-shadow: 0 0 10px #ff5722, 0 0 20px #ff9800;
       margin-top: 15px;
     }
 
     .quote-text {
       font-size: 1.2rem;
       font-style: italic;
-      color: #6d4c41;
+      color: #ffcc80;
       margin: 20px 0;
+      text-shadow: 0 0 5px #ff5722;
     }
 
     footer {
-      background-color: #fce4ec;
+      background-color: rgba(0,0,0,0.6);
       text-align: center;
       padding: 12px;
       font-size: 0.9rem;
-      color: #6d6d6d;
+      color: #fff;
       z-index: 2;
       position: relative;
     }
@@ -64,7 +92,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
       overflow: hidden;
     }
@@ -97,21 +125,11 @@
     }
 
     @keyframes explode {
-      0% {
-        transform: scale(0.3);
-        opacity: 0.6;
-      }
-      50% {
-        transform: scale(1.5);
-        opacity: 1;
-      }
-      100% {
-        transform: scale(0.3);
-        opacity: 0;
-      }
+      0% { transform: scale(0.3); opacity: 0.6; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(0.3); opacity: 0; }
     }
 
-    /* Position multiple fireworks across the screen */
     .firework:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
     .firework:nth-child(2) { top: 25%; left: 75%; animation-delay: 0.4s; }
     .firework:nth-child(3) { top: 35%; left: 40%; animation-delay: 0.8s; }
@@ -123,6 +141,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Sparkling overlay -->
+  <div class="sparkles"></div>
 
   <!-- 🎆 FIREWORKS BACKGROUND -->
   <div class="fireworks-bg">
@@ -139,7 +160,9 @@
   <!-- 🎉 DIWALI POSTER CARD -->
   <div class="container py-5">
     <div class="card mx-auto" style="max-width: 600px;">
-      <img src="diwali.jpg" class="poster-img w-100" alt="Diwali Celebration Poster" />
+      <video autoplay loop controls class="card-video">
+        <source src="a.mp4" type="video/mp4" />
+      </video>
       <div class="card-body text-center">
         <div class="wish-text">
           ✨ Wishing You a Bright, Beautiful & Joyful Diwali! ✨
@@ -156,7 +179,6 @@
     &copy; 2025 Kartiki D. | All rights reserved.
   </footer>
 
-  <!-- Bootstrap JS (Optional) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
